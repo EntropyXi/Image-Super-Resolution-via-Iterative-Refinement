@@ -130,3 +130,20 @@ dmypy.json
 .pyre/
 
 *.lmdb
+
+# Generated model outputs
+results/
+results_source/
+val_source/
+
+# Sample visualizations (generated)
+misc/
+
+# Screenshots pasted into root
+/Pasted image*.png
+
+# External datasets (nested git repo)
+ffhq-dataset/
+
+# Claude Code local settings (per-user, not project-level)
+.claude/
