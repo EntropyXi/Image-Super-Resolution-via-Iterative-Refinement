@@ -148,6 +148,10 @@ class GaussianDiffusion(nn.Module):
         posterior_log_variance_clipped = self.posterior_log_variance_clipped[t]
         return posterior_mean, posterior_log_variance_clipped
 
+    '''
+    def p_mean_variance(self, x, t):
+    '''
+
     def p_mean_variance(self, x, t, clip_denoised: bool, condition_x=None):
         batch_size = x.shape[0]
         noise_level = torch.FloatTensor(
@@ -165,6 +169,10 @@ class GaussianDiffusion(nn.Module):
         model_mean, posterior_log_variance = self.q_posterior(
             x_start=x_recon, x_t=x, t=t)
         return model_mean, posterior_log_variance
+
+    '''
+    def p_sample(self, x, t, clip_denoised=True, condition_x=None):
+    '''
 
     @torch.no_grad()
     def p_sample(self, x, t, clip_denoised=True, condition_x=None):
@@ -209,10 +217,20 @@ class GaussianDiffusion(nn.Module):
     def super_resolution(self, x_in, continous=False):
         return self.p_sample_loop(x_in, continous)
 
+    '''
+    def q_sample(self, x_start, y, t):
+        e_0 = y - x_start
+        noise = default(noise, lambda: torch.randn_like(x_start))
+
+        curr_eta = extract(self.eta_t, t, x_start.shape)
+        curr_sigma = extract(self.sigma_t, t, x_start.shape)
+
+        return x_start + curr_eta * e_0 + curr_sigma * noise
+    '''
+
     def q_sample(self, x_start, continuous_sqrt_alpha_cumprod, noise=None):
         noise = default(noise, lambda: torch.randn_like(x_start))
 
-        # random gama
         return (
             continuous_sqrt_alpha_cumprod * x_start +
             (1 - continuous_sqrt_alpha_cumprod**2).sqrt() * noise
